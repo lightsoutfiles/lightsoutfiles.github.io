@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survival Rules | Lights Out Files</title>
+<meta name="description" content="Survival Rules from Lights Out Files: short, practical checklists for what to do when the water, power or help stops coming.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a field manual. Sticky rule index on wide screens, one column on phones. Each rule is a numbered card with do / have / avoid lists. */
+:root {
+  color-scheme: dark;
+  --bg: #020713; --panel: #0a1122; --panel-2: #111a30; --line: #24304d;
+  --fg: #eef0f5; --muted: #9aa5bd; --gold: #ffa630; --gold-ink: #0a0f1a; --warn: #ff6b4a; --ok: #8cff3a;
+  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+.brand { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: 1; margin: 6px 0 10px; letter-spacing: .01em; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 860px) { nav.index { position: static; flex-direction: row; flex-wrap: wrap; } }
+nav.index a { color: var(--fg); text-decoration: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: var(--panel); }
+nav.index a .n { font-family: var(--display); color: var(--gold); margin-right: 8px; }
+nav.index a:hover { border-color: var(--gold); }
+nav.index .soon { color: var(--muted); font-size: 13px; padding: 4px 2px; }
+main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.rule { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px; }
+.rule:target { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,166,48,.25); }
+.tag { font-family: var(--display); color: var(--gold); font-size: 18px; letter-spacing: .06em; }
+.rule h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.why { margin: 0; color: var(--fg); max-width: 65ch; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--panel-2); border-radius: 10px; padding: 16px; min-width: 0; }
+.box h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.box.avoid h3 { color: var(--warn); }
+.box ol, .box ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.box.full { grid-column: 1 / -1; }
+.src { font-size: 13px; color: var(--muted); margin: 0; }
+.src a, footer a { color: var(--gold); }
+.share { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 10px 14px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+.btn:hover { border-color: var(--gold); }
+.get { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--gold); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.get h2 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 0; line-height: 1.05; }
+.get p { margin: 0; color: var(--muted); max-width: 60ch; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input { flex: 1 1 240px; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: inherit; }
+.cta { background: var(--gold); color: var(--gold-ink); border: 0; border-radius: 8px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.err { color: var(--warn); font-size: 14px; }
+.ok { color: var(--ok); font-size: 14px; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; }
+footer p { margin: 0; }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Lights Out Files</a>
+    <h1>Survival Rules</h1>
+    <p class="lede">One rule per video. Each one is a short checklist: what to do, what to have ready, and what to avoid. Save this page so you can find it when the power, water or phone network goes down.</p>
+  </header>
+
+  <div class="layout">
+    <nav class="index" id="index" aria-label="Rules"></nav>
+    <main id="rules"></main>
+  </div>
+
+  <section class="get" id="guide">
+    <h2>Get the Survival Rules Field Guide</h2>
+    <p>Every rule on one printable PDF, updated as the series grows. Enter your email and the download starts. We also send each new rule to your inbox. Unsubscribe at any time.</p>
+    <form id="get" class="row" novalidate>
+      <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <button class="cta" type="submit">Download the Field Guide (PDF)</button>
+    </form>
+    <p class="err" id="email-err" hidden>Enter a valid email address, like name@example.com.</p>
+    <p class="ok" id="get-ok" hidden>Your Field Guide is downloading. Check your inbox to confirm your email.</p>
+  </section>
+
+  <footer>
+    <p>General safety information, not medical advice. In an emergency, follow instructions from your local officials. If someone is seriously ill, call your local emergency number.</p>
+    <p>More tools: <a href="../calculator/">Emergency Supply Calculator</a> · <a href="https://lights-out-files.kit.com/0402845ee1">Free blackout kit list</a></p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ------- Rules data. Add one object per video; the page, index and PDF build from this. ------- */
+var RULES = [
+  {
+    id: "r01",
+    title: "When the water stops, the toilet stops",
+    why: "In the American Civil War, about two out of three deaths were from disease, not battle, and dysentery, typhoid and chronic diarrhea spread through water and food contaminated by human waste. When the water is cut off, a toilet that can't flush becomes the fastest way for the same germs to spread through a home.",
+    doThis: [
+      "Before you flush with a bucket of water, check the sewer. If drains are gurgling or backing up, or officials say the sewer is damaged, do not flush at all.",
+      "Turn off the toilet's water valve, empty the bowl, and line it with two heavy-duty garbage bags. Or use a 5-gallon bucket with a lid, lined the same way.",
+      "Add absorbent after each use: kitty litter, sawdust or peat moss. It soaks up liquid and cuts the smell.",
+      "If you can, keep urine in a separate lidded container. Less liquid in the bag means less smell and less leaking.",
+      "Tie each bag shut, double-bag it, and store it in a lidded bin away from children, pets and pests until officials say how to dispose of it.",
+      "Wash your hands with soap and water every time. If water is short, use wet wipes and hand sanitizer."
+    ],
+    have: [
+      "5-gallon bucket with a tight lid (or a toilet seat that fits it)",
+      "Heavy-duty garbage bags and zip ties",
+      "Kitty litter, sawdust or peat moss",
+      "Household bleach, gloves and a spray bottle",
+      "Hand sanitizer, wet wipes and toilet paper",
+      "A lidded bin for filled bags"
+    ],
+    avoid: [
+      "Never mix bleach with urine or with cleaners that contain ammonia. It can release toxic gas.",
+      "Don't keep filled bags indoors in open air. Flies and rats spread what they touch to food and skin.",
+      "Don't skip handwashing because water is short. Use sanitizer instead."
+    ],
+    clean: "To disinfect the bucket, seat and nearby surfaces, mix 1 part household bleach with 10 parts water.",
+    sources: [
+      ["STAT: Civil War epidemics", "https://www.statnews.com/2021/04/18/lessons-learned-forgotten-horrific-epidemics-us-civil-war/"],
+      ["NC Dept. of Health: toilet use during an emergency", "https://www.ncdhhs.gov/toilet-use-during-emergency/open"],
+      ["Seattle Public Utilities: emergency sanitation", "https://seattle.gov/Documents/Departments/Emergency/Preparedness/SPU%20Emergency%20Sanitation%20Trifold.pdf"],
+      ["San Diego County: emergency sewage disposal", "https://www.sandiegocounty.gov/content/dam/sdc/deh/fhd/food/pdf/publications_emergencysewagedisposal.pdf"]
+    ]
+  }
+];
+
+var CONFIG = {
+  kitSubscribeUrl: "https://app.kit.com/forms/10169713/subscriptions",
+  ga4Id: "G-GGTFLV1P5N"
+};
+
+var SOURCE = (function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var v = (q.get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    return v || "direct";
+  } catch (e) { return "direct"; }
+})();
+
+(function () {
+  if (!CONFIG.ga4Id) return;
+  var s = document.createElement("script"); s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.ga4Id; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date()); window.gtag("config", CONFIG.ga4Id);
+})();
+var ONCE = {};
+function track(name, extra) {
+  var key = name + (extra && extra.rule ? ":" + extra.rule : "");
+  if (ONCE[key]) return; ONCE[key] = 1;
+  var p = { source: SOURCE }; for (var k in extra) p[k] = extra[k];
+  if (window.gtag) window.gtag("event", name, p);
+}
+
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var a in attrs || {}) { if (a === "text") e.textContent = attrs[a]; else e.setAttribute(a, attrs[a]); }
+  (kids || []).forEach(function (k) { if (k) e.appendChild(k); });
+  return e;
+}
+function list(tag, items) { return el(tag, {}, items.map(function (t) { return el("li", { text: t }); })); }
+function num(i) { return (i < 9 ? "0" : "") + (i + 1); }
+
+var main = document.getElementById("rules"), nav = document.getElementById("index");
+RULES.forEach(function (r, i) {
+  var a = el("a", { href: "#" + r.id }); a.appendChild(el("span", { class: "n", text: num(i) })); a.appendChild(document.createTextNode(r.title));
+  nav.appendChild(a);
+  var copy = el("button", { class: "btn", type: "button", text: "Copy link to this rule" });
+  copy.addEventListener("click", function () {
+    var url = location.origin + location.pathname + "#" + r.id;
+    var done = function () { copy.textContent = "Link copied"; setTimeout(function () { copy.textContent = "Copy link to this rule"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { copy.textContent = url; }); else copy.textContent = url;
+  });
+  var srcP = el("p", { class: "src" }); srcP.appendChild(document.createTextNode("Sources: "));
+  r.sources.forEach(function (s, j) { if (j) srcP.appendChild(document.createTextNode(" · ")); srcP.appendChild(el("a", { href: s[1], target: "_blank", rel: "noopener", text: s[0] })); });
+  main.appendChild(el("article", { class: "rule", id: r.id }, [
+    el("div", { class: "tag", text: "Rule " + num(i) }),
+    el("h2", { text: r.title }),
+    el("p", { class: "why", text: r.why }),
+    el("div", { class: "cols" }, [
+      el("div", { class: "box full" }, [el("h3", { text: "Do this" }), list("ol", r.doThis)]),
+      el("div", { class: "box" }, [el("h3", { text: "Have ready" }), list("ul", r.have)]),
+      el("div", { class: "box avoid" }, [el("h3", { text: "Avoid" }), list("ul", r.avoid)]),
+      r.clean ? el("div", { class: "box full" }, [el("h3", { text: "Cleaning mix" }), el("p", { style: "margin:0", text: r.clean })]) : null
+    ]),
+    srcP,
+    el("div", { class: "share" }, [copy])
+  ]));
+});
+nav.appendChild(el("span", { class: "soon", text: "More rules every week" }));
+if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); track("rule_opened", { rule: location.hash.slice(1) }); }
+window.addEventListener("hashchange", function () { track("rule_opened", { rule: location.hash.slice(1) }); });
+track("rules_page_view");
+
+function subscribe(email) {
+  try {
+    var fd = new FormData(); fd.append("email_address", email); fd.append("fields[source]", "rules-" + SOURCE);
+    fetch(CONFIG.kitSubscribeUrl, { method: "POST", mode: "no-cors", body: fd }).catch(function () {});
+  } catch (e) {}
+}
+
+function makeGuide() {
+  if (!window.jspdf || !window.jspdf.jsPDF) return false;
+  var doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+  var W = 612, H = 792, M = 48, y = 0;
+  function band(title, sub) {
+    doc.setFillColor(2, 7, 19); doc.rect(0, 0, W, 92, "F");
+    doc.setTextColor(255, 166, 48); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text("LIGHTS OUT FILES  ·  SURVIVAL RULES", M, 32);
+    doc.setTextColor(255, 255, 255); doc.setFontSize(20); doc.text(doc.splitTextToSize(title, W - 2 * M)[0], M, 60);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(200, 205, 215); doc.text(sub, M, 78);
+    y = 120;
+  }
+  function need(h) { if (y + h > H - 50) { doc.addPage(); y = 56; } }
+  function head(t) { need(40); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(180, 105, 0); doc.text(t.toUpperCase(), M, y); y += 7; doc.setDrawColor(220, 220, 220); doc.line(M, y, W - M, y); y += 16; }
+  function para(t, size) { doc.setFont("helvetica", "normal"); doc.setFontSize(size || 10.5); doc.setTextColor(30, 33, 38); var ls = doc.splitTextToSize(t, W - 2 * M); need(ls.length * 14); doc.text(ls, M, y); y += ls.length * ((size || 10.5) + 3.5) + 6; }
+  function item(t, mark) {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(30, 33, 38);
+    var ls = doc.splitTextToSize(t, W - 2 * M - 22); need(ls.length * 14 + 4);
+    if (mark === "box") { doc.setDrawColor(180, 105, 0); doc.setLineWidth(1.1); doc.rect(M, y - 8.5, 9, 9); }
+    else { doc.setFont("helvetica", "bold"); doc.text(mark, M, y); doc.setFont("helvetica", "normal"); }
+    doc.text(ls, M + 20, y); y += ls.length * 14 + 5;
+  }
+  RULES.forEach(function (r, i) {
+    if (i) doc.addPage();
+    band("Rule " + num(i) + ": " + r.title, "Field Guide · lightsoutfiles.github.io/rules/#" + r.id);
+    para(r.why);
+    y += 4; head("Do this"); r.doThis.forEach(function (t, j) { item(t, (j + 1) + "."); });
+    y += 4; head("Have ready"); r.have.forEach(function (t) { item(t, "box"); });
+    y += 4; head("Avoid"); r.avoid.forEach(function (t) { item(t, "x"); });
+    if (r.clean) { y += 4; head("Cleaning mix"); para(r.clean); }
+    y += 6; para("Sources: " + r.sources.map(function (s) { return s[0]; }).join("; ") + ".", 8.5);
+  });
+  y += 8; para("General safety information, not medical advice. In an emergency, follow instructions from your local officials.", 8.5);
+  try { doc.save("lights-out-files-survival-rules-field-guide.pdf"); return true; } catch (e) { return false; }
+}
+
+document.getElementById("get").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var email = document.getElementById("email").value.trim();
+  var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  document.getElementById("email-err").hidden = !bad;
+  if (bad) { document.getElementById("email").focus(); return; }
+  subscribe(email); track("email_submitted", { rule: (location.hash || "#none").slice(1) });
+  var ok = makeGuide(), msg = document.getElementById("get-ok");
+  msg.hidden = false;
+  if (!ok) msg.textContent = "You're signed up. The PDF could not be created in this browser; check your inbox to confirm your email.";
+});
+</script>
+</body></html>
