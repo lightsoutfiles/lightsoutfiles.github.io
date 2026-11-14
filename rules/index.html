@@ -130,7 +130,7 @@ var RULES = [
 ];
 
 var CONFIG = {
-  kitSubscribeUrl: "https://app.kit.com/forms/10169713/subscriptions",
+  kitSubscribeUrl: "https://app.kit.com/forms/10190733/subscriptions",
   ga4Id: "G-GGTFLV1P5N"
 };
 
@@ -197,6 +197,7 @@ nav.appendChild(el("span", { class: "soon", text: "More rules every week" }));
 if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); track("rule_opened", { rule: location.hash.slice(1) }); }
 window.addEventListener("hashchange", function () { track("rule_opened", { rule: location.hash.slice(1) }); });
 track("rules_page_view");
+if (SOURCE === "confirmed") { var g = document.getElementById("get-ok"); g.hidden = false; g.textContent = "You're confirmed. New Survival Rules will arrive in your inbox. The Field Guide download is right here whenever you need it."; document.getElementById("guide").scrollIntoView(); track("email_confirmed"); }
 
 function subscribe(email) {
   try {
