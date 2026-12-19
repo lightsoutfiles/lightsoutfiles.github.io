@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gear | Lights Out Files</title>
+<meta name="description" content="The gear from Lights Out Files videos: only what each video's advice actually needs, plus our free emergency kit list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Same field-manual look as /rules: dark panels, gold accents, Anton headings. One section per video, each product is a card. */
+:root {
+  color-scheme: dark;
+  --bg: #020713; --panel: #0a1122; --panel-2: #111a30; --line: #24304d;
+  --fg: #eef0f5; --muted: #9aa5bd; --gold: #ffa630; --gold-ink: #0a0f1a; --warn: #ff6b4a;
+  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+.brand { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: 1; margin: 6px 0 10px; letter-spacing: .01em; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+.get { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--gold); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.get h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 5vw, 36px); margin: 0; line-height: 1.05; }
+.get p { margin: 0; color: var(--muted); max-width: 60ch; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta { display: inline-block; background: var(--gold); color: var(--gold-ink); border-radius: 8px; padding: 12px 18px; font-weight: 700; text-decoration: none; }
+.ghost { display: inline-block; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 12px 18px; font-weight: 600; text-decoration: none; }
+.ghost:hover { border-color: var(--gold); }
+.note { font-size: 14px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0; }
+nav.index { display: flex; gap: 8px; flex-wrap: wrap; }
+nav.index a { color: var(--fg); text-decoration: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: var(--panel); }
+nav.index a .n { font-family: var(--display); color: var(--gold); margin-right: 8px; }
+nav.index a:hover { border-color: var(--gold); }
+.video { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+.video:target { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,166,48,.25); }
+.tag { font-family: var(--display); color: var(--gold); font-size: 18px; letter-spacing: .06em; }
+.video h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.video .why { margin: 0; max-width: 65ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.item { background: var(--panel-2); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.item .rule { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.item h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+.item .pick { color: var(--fg); font-size: 14px; }
+.item .buy { margin-top: auto; align-self: flex-start; }
+.warn { color: var(--warn); font-size: 14px; margin: 0; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; }
+footer p { margin: 0; }
+footer a { color: var(--gold); }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Lights Out Files</a>
+    <h1>Gear from the videos</h1>
+    <p class="lede">Only what a video's advice actually needs. Find the video you watched below, or start with the free kit list.</p>
+  </header>
+
+  <section class="get" id="kit">
+    <h2>Free: the Lights Out kit list</h2>
+    <p>The 8 things to have before the lights go out, with the amounts official guidance gives, plus a printable 2-page checklist. Free, in your inbox.</p>
+    <div class="row">
+      <a class="cta" id="kit-link" href="https://lights-out-files.kit.com/0402845ee1">Send me the free kit list</a>
+      <a class="ghost" href="../calculator/">Work out your household's numbers</a>
+    </div>
+  </section>
+
+  <p class="note">Some links on this page are affiliate links. As an Amazon Associate I earn from qualifying purchases. It costs you nothing extra.</p>
+
+  <nav class="index" id="index" aria-label="Videos"></nav>
+  <main id="videos" style="display:flex;flex-direction:column;gap:28px"></main>
+
+  <footer>
+    <p>General safety information, not professional advice. Follow your product's instructions and your local officials. Never run a generator, grill or camp stove indoors, in a garage or in a basement.</p>
+    <p>More: <a href="../rules/">Survival Rules</a> · <a href="../calculator/">Emergency Supply Calculator</a> · <a href="https://lights-out-files.kit.com/0402845ee1">Free kit list</a></p>
+  </footer>
+</div>
+
+<script>
+/* ------- One object per video. Newest first. "q" is the Amazon search for the exact product, tagged with our Store ID
+   (all 10 checked with Associates Link Checker on 2026-12-19). To use a direct product page instead, add url: "https://www.amazon.com/dp/ASIN?tag=lightsoutfile-20". ------- */
+var TAG = "lightsoutfile-20";
+var VIDEOS = [
+  {
+    id: "tip5", label: "Survival Tip #5", title: "Getting out of a city alive",
+    why: "If you have to leave, these keep you moving when the roads stop: your feet, a plan that doesn't need a phone, and news when the network is down.",
+    items: [
+      { rule: "Rule 4: save your feet", name: "Merino wool hiking socks", pick: "Darn Tough Hiker Micro Crew, or any merino blend",
+        why: "Pack three spare pairs. Wool keeps feet drier than cotton, so blisters start later.", q: "Darn Tough Hiker Micro Crew merino wool socks" },
+      { rule: "Rule 4: save your feet", name: "Paper tape for blister spots", pick: "3M Micropore paper tape, 1 inch",
+        why: "In a trial with 128 ultramarathon runners, paper tape on blister-prone spots cut blisters by 40%.", q: "3M Micropore paper tape 1 inch" },
+      { rule: "Rule 3: a real plan", name: "Paper road atlas", pick: "Rand McNally 2027 Road Atlas",
+        why: "Mark your two places and two routes to each. A paper map still works when your phone dies.", q: "Rand McNally 2027 Road Atlas" },
+      { rule: "Rule 5: know when to go", name: "Hand-crank weather radio", pick: "Midland ER310 with NOAA alerts",
+        why: "Hear official evacuation orders when the power and phone network are down. Crank, solar or battery.", q: "Midland ER310 emergency crank weather radio" }
+    ]
+  },
+  {
+    id: "tip4", label: "Survival Tip #4", title: "The gray man: don't be the house he picks",
+    why: "Quiet, dark and ordinary. These do the job without lights, noise or smells that stand out on a dark street.",
+    items: [
+      { rule: "Rule 4: quiet power", name: "Battery power station", pick: "Jackery Explorer 300 Plus (small) or bigger if you run a fridge",
+        why: "Near-silent power for phones, lights and a radio, with no fumes, so it's safe indoors. Charge it before the outage.", q: "Jackery Explorer 300 Plus portable power station" },
+      { rule: "Safety", name: "Battery carbon monoxide alarm", pick: "Kidde battery-operated CO alarm",
+        why: "Carbon monoxide has no smell. A battery alarm keeps working when the power is out.", q: "Kidde battery operated carbon monoxide alarm" },
+      { rule: "Rule 2: go dark", name: "Blackout curtains", pick: "NICETOWN thermal blackout curtains",
+        why: "Thick curtains stop light from inside showing on a dark street, and help hold heat.", q: "NICETOWN thermal insulated blackout curtains" },
+      { rule: "Rule 2: go dark", name: "Headlamp with a red light", pick: "Any headlamp with a red mode",
+        why: "One dim light, low and pointed at the floor. Red light helps your eyes stay used to the dark.", q: "headlamp with red light mode" }
+    ]
+  },
+  {
+    id: "tip3", label: "Survival Tip #3", title: "Safe water when the taps run dry",
+    why: "Store clean water before you need it, and filter germs out of clear water when you can't boil.",
+    items: [
+      { rule: "Store it first", name: "Water storage container", pick: "Reliance Aqua-Tainer, 7 gallon",
+        why: "Fill it before the storm. One gallon per person per day is the usual guidance.", q: "Reliance Aqua-Tainer 7 gallon water container" },
+      { rule: "Filter germs", name: "Squeeze water filter", pick: "Sawyer Squeeze (SP129)",
+        why: "Filters bacteria and parasites out of clear water.", warn: "Like boiling, it does not remove fuel, chemicals or heavy metals.", q: "Sawyer Squeeze water filter SP129" }
+    ]
+  }
+];
+
+var SOURCE = (function () {
+  try { var v = (new URLSearchParams(location.search).get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); return v || "direct"; }
+  catch (e) { return "direct"; }
+})();
+(function () {
+  var id = "G-GGTFLV1P5N";
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date()); window.gtag("config", id);
+})();
+function track(name, p) { p = p || {}; p.source = SOURCE; if (window.gtag) window.gtag("event", name, p); }
+
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var a in attrs || {}) { if (a === "text") e.textContent = attrs[a]; else e.setAttribute(a, attrs[a]); }
+  (kids || []).forEach(function (k) { if (k) e.appendChild(k); });
+  return e;
+}
+function amazon(it) { return it.url ? it.url : "https://www.amazon.com/s?k=" + encodeURIComponent(it.q) + "&tag=" + TAG; }
+
+var nav = document.getElementById("index"), main = document.getElementById("videos");
+VIDEOS.forEach(function (v) {
+  var a = el("a", { href: "#" + v.id }); a.appendChild(el("span", { class: "n", text: v.label.replace("Survival Tip ", "") })); a.appendChild(document.createTextNode(v.title));
+  nav.appendChild(a);
+  main.appendChild(el("section", { class: "video", id: v.id }, [
+    el("div", { class: "tag", text: v.label }),
+    el("h2", { text: v.title }),
+    el("p", { class: "why", text: v.why }),
+    el("div", { class: "grid" }, v.items.map(function (it) {
+      var buy = el("a", { class: "cta buy", href: amazon(it), target: "_blank", rel: "sponsored noopener", text: "See it on Amazon" });
+      buy.addEventListener("click", function () { track("gear_click", { video: v.id, item: it.name }); });
+      return el("div", { class: "item" }, [
+        el("div", { class: "rule", text: it.rule }),
+        el("h3", { text: it.name }),
+        el("p", { class: "pick", text: "Example: " + it.pick }),
+        el("p", { text: it.why }),
+        it.warn ? el("p", { class: "warn", text: it.warn }) : null,
+        buy
+      ]);
+    }))
+  ]));
+});
+document.getElementById("kit-link").addEventListener("click", function () { track("kit_list_click", { from: "gear" }); });
+track("gear_page_view", { video: (location.hash || "#none").slice(1) });
+if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
+</script>
+</body></html>
