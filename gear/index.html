@@ -80,9 +80,23 @@ footer a { color: var(--gold); }
 
 <script>
 /* ------- One object per video. Newest first. "q" is the Amazon search for the exact product, tagged with our Store ID
-   (all 10 checked with Associates Link Checker on 2026-12-19). To use a direct product page instead, add url: "https://www.amazon.com/dp/ASIN?tag=lightsoutfile-20". ------- */
+   (all 10 checked with Associates Link Checker on 2026-12-19; the 4 Denmark links checked 2026-12-20). To use a direct product page instead, add url: "https://www.amazon.com/dp/ASIN?tag=lightsoutfile-20". ------- */
 var TAG = "lightsoutfile-20";
 var VIDEOS = [
+  {
+    id: "denmark", label: "Lights Out Alert", title: "Denmark's crisis booklet",
+    why: "Denmark wants every home able to last 3 days on its own, with no power, no water from the tap and no card network. These cover the parts that are hardest to improvise.",
+    items: [
+      { rule: "Denmark's list: the radio", name: "Hand-crank emergency radio", pick: "Midland ER310 emergency crank radio (AM/FM/NOAA, crank, solar, flashlight)",
+        why: "Runs on batteries, a hand crank or sunlight, exactly what the booklet asks for, and it can top up a phone in a pinch.", q: "Midland ER310 emergency crank radio" },
+      { rule: "Denmark's list: power", name: "20,000 mAh power bank", pick: "Anker power bank, 20,000 mAh",
+        why: "Several full phone charges with the power out. Keep it charged and swap it into a drawer by the flashlight.", q: "Anker power bank 20000mAh" },
+      { rule: "Cook outside, every time", name: "Portable camp stove", pick: "Gas One GS-3000 dual-fuel camp stove (butane or propane)",
+        why: "Cooks when there's no power or gas. Outside only, never in the house, the garage or a tent: carbon monoxide kills quietly.", q: "Gas One GS-3000 portable gas stove dual fuel" },
+      { rule: "Store more water", name: "Food-grade water barrel", pick: "30-gallon (about 114 L) food-grade water storage barrel with a spigot",
+        why: "About 10 days of drinking water for a family of four. Fill it with tap water, keep it out of the sun, and refresh it once a year.", q: "30 gallon food grade water storage barrel" }
+    ]
+  },
   {
     id: "blizzard", label: "True story: 1888", title: "The Children's Blizzard",
     why: "A mild winter morning, a storm nobody was warned about. Today the trap is the drive, so keep these in your car all winter.",
