@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your kit list | Lights Out Files</title>
+<meta name="description" content="Answer four quick questions and get the emergency kit list for your home, your car or your go-bag.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Same look as /gear. The lit windows are the progress meter: tick an item, a window comes on. */
+:root {
+  color-scheme: dark;
+  --bg: #020713; --panel: #0a1122; --panel-2: #111a30; --line: #2b3958;
+  --fg: #eef0f5; --muted: #a9b3c9; --gold: #ffa630; --gold-ink: #0a0f1a; --warn: #ff8a6e;
+  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 18px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 32px; }
+.brand { font-weight: 700; font-size: 15px; color: var(--gold); text-decoration: none; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 10vw, 68px); line-height: 1.02; margin: 10px 0 12px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 38px); line-height: 1.08; margin: 0 0 6px; text-wrap: balance; }
+h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.lede { color: var(--muted); max-width: 56ch; }
+
+form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 22px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: 10px; }
+.opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.opts label { position: relative; cursor: pointer; }
+.opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opts span { display: block; padding: 12px 16px; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-weight: 600; }
+.opts input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.opts input:focus-visible + span { outline: 3px solid var(--fg); outline-offset: 2px; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel-2); }
+.step button { width: 52px; height: 48px; border: 0; background: transparent; color: var(--gold); font-size: 26px; cursor: pointer; }
+.step button:focus-visible, .btn:focus-visible, a:focus-visible, .item input:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.step output { min-width: 44px; text-align: center; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+
+.meter { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.windows { display: flex; gap: 5px; flex-wrap: wrap; }
+.windows i { width: 13px; height: 19px; background: #1a2541; border-radius: 1px; }
+.windows i.on { background: var(--gold); box-shadow: 0 0 9px rgba(255,166,48,.55); }
+.count { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+ul.list { list-style: none; margin: 16px 0 0; padding: 0; }
+.item { border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item:last-child { border-bottom: 1px solid var(--line); }
+.item label { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; cursor: pointer; }
+.item input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--gold); }
+.item .amt { color: var(--gold); font-weight: 700; }
+.item p { font-size: 17px; }
+.item .home { color: var(--muted); font-size: 16px; }
+.item.done h3 { color: var(--muted); }
+
+.picks { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.pick .skip { color: var(--muted); font-size: 16px; }
+.btn { display: inline-block; align-self: flex-start; background: var(--gold); color: var(--gold-ink); border: 0; border-radius: 8px; padding: 13px 18px; font: 700 17px var(--body); text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.paid { font-size: 15px; color: var(--muted); }
+.next { border: 1px solid var(--gold); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
+footer a, .muted a { color: var(--gold); }
+/* Amazon doesn't allow its links on printed material, so the picks never print. */
+@media print {
+  :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #333; --gold: #000; --line: #999; }
+  body { font-size: 12pt; } form, .meter, .picks-wrap, .next, .noprint { display: none !important; }
+  .item { break-inside: avoid; } .item label { padding: 7pt 0; } .wrap { gap: 14pt; padding: 0; max-width: none; }
+}
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Lights Out Files</a>
+    <h1>Your kit list, for your house</h1>
+    <p class="lede noprint">Four quick answers and the list changes to fit you: the amounts, the order to get things in, and what you probably own already.</p>
+  </header>
+
+  <form id="f" onsubmit="return false">
+    <fieldset><legend>What are you getting ready?</legend>
+      <div class="opts">
+        <label><input type="radio" name="place" value="home" checked><span>My home</span></label>
+        <label><input type="radio" name="place" value="car"><span>My car</span></label>
+        <label><input type="radio" name="place" value="go"><span>A bag to leave with</span></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>How many people?</legend>
+      <div class="step"><button type="button" id="minus" aria-label="One person fewer">&minus;</button><output id="people" aria-live="polite">2</output><button type="button" id="plus" aria-label="One person more">+</button></div>
+    </fieldset>
+    <fieldset id="days-set"><legend>How long should it last?</legend>
+      <div class="opts">
+        <label><input type="radio" name="days" value="3" checked><span>3 days</span></label>
+        <label><input type="radio" name="days" value="7"><span>1 week</span></label>
+        <label><input type="radio" name="days" value="14"><span>2 weeks</span></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Tick anything that fits</legend>
+      <div class="opts">
+        <label><input type="checkbox" name="cold"><span>Freezing winters</span></label>
+        <label><input type="checkbox" name="meds"><span>Daily medicine</span></label>
+        <label><input type="checkbox" name="device"><span>Medical device that needs power</span></label>
+        <label><input type="checkbox" name="baby"><span>Baby</span></label>
+        <label><input type="checkbox" name="pet"><span>Pet</span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section>
+    <h2 id="list-title"></h2>
+    <p class="muted" id="list-sub"></p>
+    <div class="meter"><div class="windows" id="windows" aria-hidden="true"></div><div class="count" id="count" aria-live="polite"></div></div>
+    <ul class="list" id="list"></ul>
+    <p class="noprint" style="margin-top:18px"><button class="btn ghost" type="button" id="print">Print my list</button></p>
+  </section>
+
+  <section class="picks-wrap">
+    <h2>If you only buy three things</h2>
+    <p class="muted">These are the gaps most worth filling first. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <section class="next">
+    <h2>The list is what to have. Next is what to do.</h2>
+    <p>We're writing the 72-Hour Blackout Plan: hour by hour, with fill-in pages for your family. It isn't out yet. If you signed up for this list, you'll get the first email about it.</p>
+    <a class="btn ghost" href="https://lights-out-files.kit.com/0402845ee1">Not signed up? Join here</a>
+  </section>
+
+  <footer>
+    <p>Amounts and safety advice follow Ready.gov, the CDC and the National Weather Service. Items marked "our tip" are ours. General information, not medical advice.</p>
+    <p class="noprint">More: <a href="../calculator/">Emergency Supply Calculator</a> · <a href="../gear/">Gear from the videos</a> · <a href="../rules/">Survival Rules</a></p>
+  </footer>
+</div>
+
+<script>
+var TAG = "lightsoutfile-20";
+var S = { place: "home", people: 2, days: 3, cold: false, meds: false, device: false, baby: false, pet: false };
+function n(x, one, many) { return x + " " + (x === 1 ? one : (many || one + "s")); }
+
+/* Order = the order to get things in. amt() uses the answers; when() hides items that don't apply. own = check at home first. */
+var LISTS = {
+  home: {
+    title: "Your home list", sub: function (s) { return "For " + n(s.people, "person", "people") + ", " + n(s.days, "day") + " without power. Start at the top."; },
+    items: [
+      { id: "co", name: "Carbon monoxide alarm with battery backup", amt: function () { return "1 on every floor"; }, why: "Generators, grills and gas stoves cause poisonings after a storm. You can't see or smell the gas, and a plug-in alarm goes quiet with the power." },
+      { id: "water", name: "Drinking water", amt: function (s) { var g = (s.people + (s.pet ? 1 : 0)) * s.days; return n(g, "gallon"); }, why: "One gallon a day for each person, for drinking and washing. We count the same for a pet. Pumps can stop when the power does.", own: "Clean, food-grade containers with tight lids count." },
+      { id: "radio", name: "Hand-crank or battery radio with weather alerts", amt: function () { return "1"; }, why: "It still gets the warning when phones and the internet are down." },
+      { id: "light", name: "Flashlight or headlamp, and spare batteries", amt: function (s) { return n(s.people, "light"); }, why: "Safer than candles. One each means nobody waits in the dark (our tip).", own: "Check the kitchen drawer, then check that they turn on." },
+      { id: "food", name: "Food you can eat cold", amt: function (s) { return n(s.people * s.days, "day") + " of meals"; }, why: function (s) { return "That's " + n(s.people, "person", "people") + " for " + n(s.days, "day") + ". Pick things you already like, so you use them up and replace them."; }, own: "Look in the cupboard first. You may be halfway there." },
+      { id: "opener", name: "Manual can opener", amt: function () { return "1"; }, why: "A shelf of cans is no use with an electric opener and no power." },
+      { id: "phone", name: "Backup battery for your phone", amt: function () { return "1, kept charged"; }, why: "Your phone is your map, your torch and your call for help. Put a reminder in your calendar to top it up." },
+      { id: "med", when: "meds", name: "A reserve of your daily medicine", amt: function () { return "Ask your pharmacist"; }, why: "Ask how to keep a few extra days on hand. If any of it lives in the fridge, ask what to do when the power is out for more than a day." },
+      { id: "dev", when: "device", name: "A power plan for your medical device", amt: function () { return "Do this first"; }, why: "Call your doctor and the equipment supplier before the next storm. Ask what backup is approved for your device and how long it runs." },
+      { id: "baby", when: "baby", name: "Formula, bottles, diapers and wipes", amt: function (s) { return "Enough for " + n(s.days, "day"); }, why: "Keep one unopened pack of each back, so you never start from zero (our tip)." },
+      { id: "pet", when: "pet", name: "Pet food", amt: function (s) { return "Enough for " + n(s.days, "day"); }, why: "Its water is already in your total above." },
+      { id: "warm", when: "cold", name: "Sleeping bag or warm blanket", amt: function (s) { return n(s.people, "each", "in all"); }, why: "Close off the rooms you don't need and all sleep in one. Never heat the house with a gas oven or a grill.", own: "Count the ones in the closet." },
+      { id: "aid", name: "First-aid kit", amt: function () { return "1"; }, why: "Small cuts matter more when the clinic is closed.", own: "Open the one you have and check the dates." },
+      { id: "thermo", name: "Fridge thermometer", amt: function () { return "1"; }, why: "A closed fridge stays cold for about 4 hours, a full freezer about 48. Throw out food that's been at 40°F or above for 2 hours." },
+      { id: "cash", name: "Small bills and copies of your papers", amt: function () { return "In a waterproof bag"; }, why: "Card machines stop with the power.", own: "Costs nothing but an evening." }
+    ],
+    picks: ["co", "radio", "tank"], extra: "station"
+  },
+  car: {
+    title: "Your car list", sub: function (s) { return "For " + n(s.people, "person", "people") + " stuck on the road. Most of it fits in one bag in the trunk."; },
+    items: [
+      { id: "tank", name: "Half a tank of gas, always", amt: function () { return "A habit"; }, why: "Gas pumps need power too. This is the cheapest thing on the list." },
+      { id: "charger", name: "Car phone charger", amt: function () { return "1"; }, why: "Leave it in the car. The one you carry in and out is the one you forget." },
+      { id: "blanket", name: "Blanket", amt: function (s) { return n(s.people, "each", "in all"); }, why: "Wool still keeps you warm when it's damp.", own: "An old one from the closet works." },
+      { id: "warmers", when: "cold", name: "Hand warmers", amt: function (s) { return n(s.people * 2, "pair"); }, why: "No batteries needed. Two pairs each covers a long wait (our tip)." },
+      { id: "scraper", when: "cold", name: "Ice scraper", amt: function () { return "1"; }, why: "You also need clear glass to be seen." },
+      { id: "sand", when: "cold", name: "Cat litter or sand", amt: function () { return "1 small bag"; }, why: "Pour it under the tires for grip when they spin." },
+      { id: "cables", name: "Jumper cables", amt: function () { return "1 set"; }, why: "Cold mornings are hard on old batteries.", own: "Look under the trunk floor." },
+      { id: "flare", name: "Flares or a reflective triangle", amt: function () { return "1"; }, why: "So the next driver sees you in time." },
+      { id: "cloth", name: "A bright cloth, red if you have one", amt: function () { return "1"; }, why: "Tie it to the antenna or door so rescuers can find you.", own: "Any old T-shirt will do." },
+      { id: "snack", name: "Water and snacks", amt: function (s) { return "Enough for " + n(s.people, "person", "people") + " for a day"; }, why: "Our tip: swap them out when the clocks change. Leave space in the bottles so they don't split if they freeze." },
+      { id: "map", name: "Paper map", amt: function () { return "1"; }, why: "It works with no signal and no battery." },
+      { id: "carmed", when: "meds", name: "A day of your medicine", amt: function () { return "Carry it with you"; }, why: "Don't leave it in the car. Heat and cold can ruin it." },
+      { id: "carbaby", when: "baby", name: "Diapers, wipes and a feed", amt: function () { return "1 day"; }, why: "Keep a small pack in the trunk (our tip)." },
+      { id: "carpet", when: "pet", name: "Leash, water and a bowl", amt: function () { return "1 set"; }, why: "For the wait outside the car (our tip)." }
+    ],
+    note: "Stuck in snow? Stay with the car. Run the engine about 10 minutes an hour with a window open a crack, and clear the snow from the exhaust pipe first.",
+    picks: ["wool", "warmers", "bank"]
+  },
+  go: {
+    title: "Your leave-now bag", sub: function (s) { return "For " + n(s.people, "person", "people") + ". Keep it by the door, and make sure everyone knows whose job it is to grab it."; },
+    items: [
+      { id: "gmed", when: "meds", name: "Daily medicine and a photo of each label", amt: function () { return "Top of the bag"; }, why: "The hardest thing to replace in a town you don't know." },
+      { id: "gdev", when: "device", name: "Your medical device, charger and supplier's number", amt: function () { return "Top of the bag"; }, why: "Ask the supplier now where you'd get help away from home." },
+      { id: "docs", name: "Papers and small bills", amt: function () { return "1 waterproof bag"; }, why: "ID, insurance and bank details, as copies or on a drive.", own: "You can finish this one tonight." },
+      { id: "gphone", name: "Backup battery and charging cable", amt: function () { return "1"; }, why: "You'll be using your phone for maps and family calls all day." },
+      { id: "gwater", name: "Water", amt: function (s) { return n(s.people, "bottle") + " to carry"; }, why: "A gallon weighs over 8 pounds, so nobody carries three days of it. Carry a bottle each and put the rest in the car." },
+      { id: "shoes", name: "Sturdy shoes, spare socks and clothes", amt: function (s) { return n(s.people, "set"); }, why: "If the roads stop, you walk. Blisters end more walks than tiredness (our tip).", own: "Use shoes that are already broken in." },
+      { id: "gradio", name: "Hand-crank or battery radio", amt: function () { return "1"; }, why: "You'll hear which roads are closed when the phone network is down." },
+      { id: "glight", name: "Flashlight or headlamp", amt: function () { return "1, with batteries"; }, why: "A headlamp leaves both hands free for bags and children." },
+      { id: "gaid", name: "Small first-aid kit", amt: function () { return "1"; }, why: "Add blister tape to it (our tip)." },
+      { id: "gmap", name: "Paper map with two routes marked", amt: function () { return "1"; }, why: "Agree on two places to go, and mark both, before you need them." },
+      { id: "gfood", name: "Food you can eat while moving", amt: function (s) { return n(s.people, "day") + " of snacks in all"; }, why: "Bars and nuts, unless someone has an allergy." },
+      { id: "whistle", name: "Whistle and dust mask", amt: function (s) { return n(s.people, "each", "of each"); }, why: "A whistle carries further than a shout and doesn't tire you out." },
+      { id: "gbaby", when: "baby", name: "Formula, bottles, diapers and wipes", amt: function () { return "1 day"; }, why: "Pack a comfort toy too (our tip)." },
+      { id: "gpet", when: "pet", name: "Pet food, leash and vaccination record", amt: function () { return "1 bag"; }, why: "Some shelters ask for proof of shots (our tip: check yours)." },
+      { id: "gwarm", when: "cold", name: "Warm layers, hat and gloves", amt: function (s) { return n(s.people, "set"); }, why: "Several thin layers beat one big coat." }
+    ],
+    picks: ["bank", "socks", "radio"]
+  }
+};
+
+/* q = the same tagged Amazon searches already used and checked on /gear. */
+var PICKS = {
+  co: { name: "Battery carbon monoxide alarm", say: "It's first because it's the one that saves a life while you sleep.", skip: "Skip it if every floor already has one that's in date and has a battery inside.", q: "Kidde battery operated carbon monoxide alarm" },
+  radio: { name: "Crank radio with weather alerts", say: "Look for three things: NOAA alerts, a hand crank and a way to charge a phone. The Midland ER310 has all three.", skip: "Skip it if you own a battery radio that picks up NOAA. Just buy batteries.", q: "Midland ER310 emergency crank radio" },
+  tank: { name: "7-gallon water container", say: "Seven gallons is a week of water for one person, in one jug with a tap.", skip: "Skip it if you have clean food-grade bottles to fill.", q: "Reliance Aqua-Tainer 7 gallon water container" },
+  wool: { name: "Wool blanket for the car", say: "Buy one that's at least 80% wool. Fleece packs smaller, but wool does better when it's wet.", skip: "Skip it if there's a wool blanket in your closet. Move it to the car today.", q: "Arcturus military wool blanket" },
+  warmers: { name: "Hand warmers, bulk pack", say: "Small, light, and they need no power. Keep a few pairs in the glovebox.", skip: "Skip them if you never drive in the cold.", q: "HotHands hand warmers 40 pair" },
+  bank: { name: "20,000 mAh power bank", say: "Enough for several full phone charges.", skip: "Skip it if you own one already. Charge it tonight.", q: "Anker power bank 20000mAh" },
+  socks: { name: "Merino wool hiking socks", say: "Wool keeps feet drier than cotton, so blisters start later.", skip: "Skip them if you already hike in wool.", q: "Darn Tough Hiker Micro Crew merino wool socks" },
+  station: { name: "When the basics are done: a battery power station", say: "Near-silent power for phones, lights and a router, with no fumes, so it's safe indoors. Work out the size you need with our calculator before you spend.", skip: "Don't start here. It's the biggest spend on this page and the least urgent.", q: "Jackery Explorer 300 Plus portable power station" }
+};
+
+var SOURCE = (function () { try { return (new URLSearchParams(location.search).get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct"; } catch (e) { return "direct"; } })();
+(function () {
+  if (!/\.github\.io$/.test(location.hostname)) return; // don't count local previews
+  var id = "G-GGTFLV1P5N", s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", id);
+})();
+function track(name, p) { p = p || {}; p.source = SOURCE; if (window.gtag) gtag("event", name, p); }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var a in attrs || {}) { if (a === "text") e.textContent = attrs[a]; else e.setAttribute(a, attrs[a]); }
+  (kids || []).forEach(function (k) { if (k) e.appendChild(k); });
+  return e;
+}
+var $ = function (id) { return document.getElementById(id); };
+var KEY = "lof-kit-v1", done = {};
+try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in S) if (saved.s && typeof saved.s[k] === typeof S[k]) S[k] = saved.s[k]; done = saved.done || {}; } catch (e) {}
+var hashPlace = location.hash.slice(1); if (LISTS[hashPlace]) S.place = hashPlace;
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ s: S, done: done })); } catch (e) {} }
+
+function meter(items) {
+  var got = items.filter(function (i) { return done[i.id]; }).length, w = $("windows"); w.textContent = "";
+  items.forEach(function (_, i) { w.appendChild(el("i", i < got ? { class: "on" } : {})); });
+  $("count").textContent = got === items.length ? "All " + got + " ready. Yours is the lit window." : got + " of " + items.length + " ready";
+}
+function pickCard(id) {
+  var p = PICKS[id], a = el("a", { class: "btn", href: "https://www.amazon.com/s?k=" + encodeURIComponent(p.q) + "&tag=" + TAG, target: "_blank", rel: "sponsored noopener", text: "See it on Amazon" });
+  a.addEventListener("click", function () { track("gear_click", { video: "kit-" + S.place, item: p.name }); });
+  return el("div", { class: "pick" }, [el("h3", { text: p.name }), el("p", { text: p.say }), el("p", { class: "skip", text: p.skip }), a, el("span", { class: "paid", text: "Paid link" })]);
+}
+function draw() {
+  var L = LISTS[S.place], items = L.items.filter(function (i) { return !i.when || S[i.when]; }), ul = $("list");
+  if (S.device) items.sort(function (a, b) { return /dev$/.test(b.id) - /dev$/.test(a.id); });
+  $("list-title").textContent = L.title; $("list-sub").textContent = L.sub(S);
+  $("days-set").hidden = S.place !== "home"; $("people").textContent = S.people;
+  ul.textContent = "";
+  items.forEach(function (i) {
+    var box = el("input", { type: "checkbox" }), li; box.checked = !!done[i.id];
+    li = el("li", { class: "item" + (done[i.id] ? " done" : "") }, [el("label", {}, [box, el("div", {}, [
+      el("h3", { text: i.name }), el("div", { class: "amt", text: i.amt(S) }),
+      el("p", { text: typeof i.why === "function" ? i.why(S) : i.why }), i.own ? el("p", { class: "home", text: "Check at home first: " + i.own }) : null])])]);
+    box.addEventListener("change", function () { if (box.checked) done[i.id] = 1; else delete done[i.id]; li.classList.toggle("done", box.checked); save(); meter(items); });
+    ul.appendChild(li);
+  });
+  if (L.note) ul.appendChild(el("li", { class: "item" }, [el("p", { style: "padding:16px 0", text: L.note })]));
+  var P = $("picks"); P.textContent = ""; L.picks.concat(L.extra ? [L.extra] : []).forEach(function (id) { P.appendChild(pickCard(id)); });
+  meter(items);
+}
+document.querySelectorAll("#f input").forEach(function (i) {
+  if (i.type === "radio") i.checked = String(S[i.name]) === i.value; else i.checked = !!S[i.name];
+  i.addEventListener("change", function () { S[i.name] = i.type === "checkbox" ? i.checked : i.name === "days" ? +i.value : i.value; save(); draw(); track("kit_answer", { place: S.place }); });
+});
+$("minus").onclick = function () { S.people = Math.max(1, S.people - 1); save(); draw(); };
+$("plus").onclick = function () { S.people = Math.min(12, S.people + 1); save(); draw(); };
+$("print").onclick = function () { track("kit_print", { place: S.place }); window.print(); };
+draw(); track("kit_page_view", { place: S.place });
+</script>
+</body></html>
