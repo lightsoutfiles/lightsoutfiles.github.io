@@ -60,6 +60,7 @@ ul.list { list-style: none; margin: 16px 0 0; padding: 0; }
 .pick .skip { color: var(--muted); font-size: 16px; }
 .btn { display: inline-block; align-self: flex-start; background: var(--gold); color: var(--gold-ink); border: 0; border-radius: 8px; padding: 13px 18px; font: 700 17px var(--body); text-decoration: none; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.after { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .paid { font-size: 15px; color: var(--muted); }
 .next { border: 1px solid var(--gold); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
@@ -113,7 +114,8 @@ footer a, .muted a { color: var(--gold); }
     <p class="muted" id="list-sub"></p>
     <div class="meter"><div class="windows" id="windows" aria-hidden="true"></div><div class="count" id="count" aria-live="polite"></div></div>
     <ul class="list" id="list"></ul>
-    <p class="noprint" style="margin-top:18px"><button class="btn ghost" type="button" id="print">Print my list</button></p>
+    <div class="noprint after"><button class="btn ghost" type="button" id="print">Print my list</button><a class="btn ghost" id="pdf" href="https://drive.google.com/uc?export=download&amp;id=1326815l8BHytfmymtPaIjExZVgKSfDHm">Download the 2-page checklist (PDF)</a></div>
+    <p class="muted noprint" style="margin-top:12px">The PDF covers your first 24 hours, fridge and freezer times, the warning signs of carbon monoxide, and when to check your supplies.</p>
   </section>
 
   <section class="picks-wrap">
@@ -158,7 +160,7 @@ var LISTS = {
       { id: "warm", when: "cold", name: "Sleeping bag or warm blanket", amt: function (s) { return n(s.people, "each", "in all"); }, why: "Close off the rooms you don't need and all sleep in one. Never heat the house with a gas oven or a grill.", own: "Count the ones in the closet." },
       { id: "aid", name: "First-aid kit", amt: function () { return "1"; }, why: "Small cuts matter more when the clinic is closed.", own: "Open the one you have and check the dates." },
       { id: "thermo", name: "Fridge thermometer", amt: function () { return "1"; }, why: "A closed fridge stays cold for about 4 hours, a full freezer about 48. Throw out food that's been at 40°F or above for 2 hours." },
-      { id: "cash", name: "Small bills and copies of your papers", amt: function () { return "In a waterproof bag"; }, why: "Card machines stop with the power.", own: "Costs nothing but an evening." }
+      { id: "cash", name: "Small bills and copies of your papers", amt: function () { return "In a waterproof bag"; }, why: "Card machines stop with the power. This one costs you nothing but an evening." }
     ],
     picks: ["co", "radio", "tank"], extra: "station"
   },
@@ -188,7 +190,7 @@ var LISTS = {
     items: [
       { id: "gmed", when: "meds", name: "Daily medicine and a photo of each label", amt: function () { return "Top of the bag"; }, why: "The hardest thing to replace in a town you don't know." },
       { id: "gdev", when: "device", name: "Your medical device, charger and supplier's number", amt: function () { return "Top of the bag"; }, why: "Ask the supplier now where you'd get help away from home." },
-      { id: "docs", name: "Papers and small bills", amt: function () { return "1 waterproof bag"; }, why: "ID, insurance and bank details, as copies or on a drive.", own: "You can finish this one tonight." },
+      { id: "docs", name: "Papers and small bills", amt: function () { return "1 waterproof bag"; }, why: "ID, insurance and bank details, as copies or on a drive. You can finish this one tonight." },
       { id: "gphone", name: "Backup battery and charging cable", amt: function () { return "1"; }, why: "You'll be using your phone for maps and family calls all day." },
       { id: "gwater", name: "Water", amt: function (s) { return n(s.people, "bottle") + " to carry"; }, why: "A gallon weighs over 8 pounds, so nobody carries three days of it. Carry a bottle each and put the rest in the car." },
       { id: "shoes", name: "Sturdy shoes, spare socks and clothes", amt: function (s) { return n(s.people, "set"); }, why: "If the roads stop, you walk. Blisters end more walks than tiredness (our tip).", own: "Use shoes that are already broken in." },
@@ -272,6 +274,7 @@ document.querySelectorAll("#f input").forEach(function (i) {
 });
 $("minus").onclick = function () { S.people = Math.max(1, S.people - 1); save(); draw(); };
 $("plus").onclick = function () { S.people = Math.min(12, S.people + 1); save(); draw(); };
+$("pdf").addEventListener("click", function () { track("kit_pdf"); });
 $("print").onclick = function () { track("kit_print", { place: S.place }); window.print(); };
 draw(); track("kit_page_view", { place: S.place });
 </script>
